@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCHOOL KALOLSAVAM - WINNERS POSTER GENERATOR</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans Malayalam', 'Manrope', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        /* Custom scrollbar for control panels */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- Header Section -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-emerald-600 flex items-center justify-center font-bold text-white shadow-lg text-xl">
+                    A
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-amber-300 via-emerald-400 to-teal-200 bg-clip-text text-transparent">
+                        SCHOOL KALOLSAVAM POSTER GENERATOR
+                    </h1>
+                    <p class="text-xs text-slate-400">വിജയിയുടെ പോസ്റ്റർ ജനറേറ്റര്‍ (Poster Generator)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="downloadPoster()" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2 rounded-lg transition-all shadow-md active:scale-95 text-sm">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    പോസ്റ്റർ ഡൗൺലോഡ്
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 mt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Form & Controls Panel -->
+            <div class="lg:col-span-6 xl:col-span-5 space-y-6">
+                
+                <!-- Input Fields Card -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                    <h2 class="text-lg font-bold text-amber-400 flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <i data-lucide="edit-3" class="w-5 h-5"></i>
+                        വിവരങ്ങൾ നൽകുക
+                    </h2>
+
+                    <!-- Top Sub-district / District Selection (New Feature) -->
+                    <div class="p-3 bg-slate-800/60 border border-slate-700/80 rounded-xl space-y-3">
+                        <span class="text-xs font-semibold text-emerald-400 block border-b border-slate-700/50 pb-1">
+                              ജില്ലയുടെ പേര്  /ഉപജില്ലയുടെ പേര് 
+                        </span>
+                        <div class="grid grid-cols-12 gap-2">
+                            <div class="col-span-5">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">ജില്ല/ഉപജില്ല  (Dist/Sub Dist)</label>
+                                <select id="inputLocType" onchange="renderPoster()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-sm focus:outline-none focus:border-emerald-500 text-white">
+                                    <option value="ഉപജില്ല">ഉപജില്ല</option>
+                                    <option value="ജില്ല">ജില്ല</option>
+                                </select>
+                            </div>
+                            <div class="col-span-7">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">പേര് (Name)</label>
+                                <input type="text" id="inputLocName" value="തുറവൂര്‍" placeholder="ഉദാ: തുറവൂര്‍ / ആലപ്പുഴ" oninput="renderPoster()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 text-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Name -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">വിദ്യാർത്ഥിയുടെ പേര് (Student Name)</label>
+                        <input type="text" id="inputName" value="മുഹമ്മദ് ഫാഇസ് എസ് " placeholder="പേര് നൽകുക" oninput="renderPoster()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 text-white">
+                    </div>
+
+                    <!-- Category & Rank -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">വിഭാഗം (Category)</label>
+                            <select id="inputCategory" onchange="renderPoster()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 text-white">
+                                <option value="ഹയര്‍സെക്കന്‍ഡറി">HSS</option>
+                                <option value="ഹൈസ്കൂള്‍">HS</option>
+                                <option value="അപ്പര്‍ പ്രൈമറി">UP</option>
+                                <option value="ലോവര്‍ പ്രൈമറി">LP</option>
+                                <option value="പ്രീ പ്രൈമറി">Pre Primary</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">സ്ഥാനം / ഗ്രേഡ് (Rank)</label>
+                            <select id="inputRank" onchange="renderPoster()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 text-white">
+                                <option value="FIRST WITH A GRADE">FIRST WITH A GRADE</option>
+                                <option value="FIRST WITH B GRADE">FIRST WITH B GRADE</option>
+                                <option value="FIRST WITH C GRADE">FIRST WITH C GRADE</option>
+                                <option value="SECOND WITH A GRADE">SECOND WITH A GRADE</option>
+                                <option value="SECOND WITH B GRADE">SECOND WITH B GRADE</option>
+                                <option value="SECOND WITH C GRADE">SECOND WITH C GRADE</option>
+                                <option value="THIRD WITH A GRADE">THIRD WITH A GRADE</option>
+                                <option value="THIRD WITH B GRADE">THIRD WITH B GRADE</option>
+                                <option value="THIRD WITH C GRADE">THIRD WITH C GRADE</option>                                
+                                <option value="FIRST">FIRST</option>
+                                <option value="SECOND">SECOND</option>
+                                <option value="THIRD">THIRD</option>
+                                <option value="A GRADE">A ഗ്രേഡ്</option>
+                                <option value="B GRADE">B ഗ്രേഡ്</option>
+                                <option value="A GRADE">C ഗ്രേഡ്</option>
+                                <option value="B GRADE">D ഗ്രേഡ്</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Item Name -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">മത്സര ഇനം (Item)</label>
+                        <input type="text" id="inputItem" value="അറബി പദ്യം ചൊല്ലല്‍" placeholder="ഉദാഹരണത്തിന്: അറബി പദ്യം ചൊല്ലല്‍" oninput="renderPoster()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 text-white">
+                    </div>
+
+                    <!-- School Name Field -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">സ്‌കൂള്‍ (School Name)</label>
+                        <input type="text" id="inputSchool" value="THURAVOOR WEST GOVT UP SCHOOL" placeholder="സ്‌കൂളിന്റെ പേര് നൽകുക" oninput="renderPoster()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 text-white">
+                    </div>
+
+                    <!-- Photo Upload Section -->
+                    <div class="border-t border-slate-800 pt-4">
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">വിദ്യാർത്ഥിയുടെ ഫോട്ടോ (Upload Photo)</label>
+                        <div class="flex items-center justify-center w-full">
+                            <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-slate-700 border-dashed rounded-xl cursor-pointer bg-slate-800/50 hover:bg-slate-800 transition-all">
+                                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <i data-lucide="image-plus" class="w-8 h-8 text-slate-400 mb-2"></i>
+                                    <p class="text-xs text-slate-400"><span class="font-semibold text-emerald-400">ഫോട്ടോ തിരഞ്ഞെടുക്കാൻ അപ്‌ലോഡ് ചെയ്യുക</span></p>
+                                </div>
+                                <input id="imageUpload" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Image Adjustments -->
+                    <div id="imageControls" class="space-y-3 bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
+                        <span class="text-xs font-semibold text-amber-400 flex items-center gap-1">
+                            <i data-lucide="sliders" class="w-3.5 h-3.5"></i> ഫോട്ടോ അഡ്ജസ്റ്റ് ചെയ്യുക (Adjust Photo)
+                        </span>
+                        
+                        <div class="grid grid-cols-3 gap-2 text-xs">
+                            <div>
+                                <label class="text-slate-400 block mb-1">സൂം (Zoom)</label>
+                                <input type="range" id="zoomScale" min="0.5" max="2.5" step="0.05" value="1" oninput="renderPoster()" class="w-full accent-emerald-500">
+                            </div>
+                            <div>
+                                <label class="text-slate-400 block mb-1">ഇടത്ത്/വലത്ത് (X)</label>
+                                <input type="range" id="offsetX" min="-200" max="200" value="0" oninput="renderPoster()" class="w-full accent-emerald-500">
+                            </div>
+                            <div>
+                                <label class="text-slate-400 block mb-1">മുകളിൽ/താഴെ (Y)</label>
+                                <input type="range" id="offsetY" min="-200" max="200" value="0" oninput="renderPoster()" class="w-full accent-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme Selection -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">തീം കളർ (Theme Color)</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="setTheme('emerald')" class="py-2 text-xs font-medium rounded-lg bg-emerald-950 border border-emerald-500 text-emerald-300 hover:bg-emerald-900 transition-all">
+                                എമറാൾഡ് ഗോൾഡ്
+                            </button>
+                            <button onclick="setTheme('royal')" class="py-2 text-xs font-medium rounded-lg bg-blue-950 border border-blue-500 text-blue-300 hover:bg-blue-900 transition-all">
+                                റോയൽ ബ്ലൂ
+                            </button>
+                            <button onclick="setTheme('ruby')" class="py-2 text-xs font-medium rounded-lg bg-rose-950 border border-rose-500 text-rose-300 hover:bg-rose-900 transition-all">
+                                റൂബി റെഡ്
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Poster Live Preview Panel -->
+            <div class="lg:col-span-6 xl:col-span-7 flex flex-col items-center">
+                <div class="sticky top-24 w-full flex flex-col items-center">
+                    <div class="mb-2 flex items-center justify-between w-full max-w-[480px]">
+                        <span class="text-xs font-semibold text-slate-400 flex items-center gap-1">
+                            <i data-lucide="eye" class="w-4 h-4 text-emerald-400"></i> ലൈവ് പ്രിവ്യൂ (Live Preview)
+                        </span>
+                        <span class="text-xs text-slate-500">HD Resolution: 1080 x 1350</span>
+                    </div>
+
+                    <!-- Canvas Element -->
+                    <div class="relative w-full max-w-[480px] group">
+                        <canvas id="posterCanvas" width="1080" height="1350" class="w-full bg-slate-900 rounded-2xl"></canvas>
+                    </div>
+
+                    <!-- Mobile/Desktop Quick Action Buttons -->
+                    <div class="mt-4 flex gap-3 w-full max-w-[480px]">
+                        <button onclick="downloadPoster()" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95 text-sm">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            ഡൗൺലോഡ് (Download HD)
+                        </button>
+                        <button onclick="sharePoster()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition-all flex items-center justify-center gap-2 active:scale-95 text-sm">
+                            <i data-lucide="share-2" class="w-5 h-5"></i>
+                            ഷെയർ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Global variables for image and state
+        let uploadedImage = null;
+        let currentTheme = 'emerald';
+
+        // Color palettes for themes
+        const themes = {
+            emerald: {
+                bgGrad1: '#042f2e',
+                bgGrad2: '#022c22',
+                accentGold: '#f59e0b',
+                goldGrad1: '#fef08a',
+                goldGrad2: '#d97706',
+                border: '#10b981',
+                badgeBg: '#059669',
+                cardBg: 'rgba(6, 78, 59, 0.4)',
+                headerText: '#34d399'
+            },
+            royal: {
+                bgGrad1: '#0f172a',
+                bgGrad2: '#1e1b4b',
+                accentGold: '#fbbf24',
+                goldGrad1: '#fef3c7',
+                goldGrad2: '#b45309',
+                border: '#3b82f6',
+                badgeBg: '#2563eb',
+                cardBg: 'rgba(30, 58, 138, 0.4)',
+                headerText: '#60a5fa'
+            },
+            ruby: {
+                bgGrad1: '#310e19',
+                bgGrad2: '#1a050d',
+                accentGold: '#fef08a',
+                goldGrad1: '#fff7ed',
+                goldGrad2: '#ea580c',
+                border: '#f43f5e',
+                badgeBg: '#e11d48',
+                cardBg: 'rgba(136, 19, 55, 0.4)',
+                headerText: '#fb7185'
+            }
+        };
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Handle Image Upload
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        uploadedImage = img;
+                        renderPoster();
+                    }
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Switch Theme
+        function setTheme(themeKey) {
+            currentTheme = themeKey;
+            renderPoster();
+        }
+
+        // Draw Canvas Poster Function
+        function renderPoster() {
+            const canvas = document.getElementById('posterCanvas');
+            const ctx = canvas.getContext('2d');
+            const theme = themes[currentTheme];
+
+            // Get Input Values
+            const locType = document.getElementById('inputLocType').value || 'ഉപജില്ല';
+            const locName = document.getElementById('inputLocName').value.trim() || 'തുറവൂര്‍';
+            const name = document.getElementById('inputName').value || 'വിദ്യാർത്ഥിയുടെ പേര്';
+            const category = document.getElementById('inputCategory').value;
+            const rank = document.getElementById('inputRank').value;
+            const item = document.getElementById('inputItem').value || 'മത്സര ഇനം';
+            const school = document.getElementById('inputSchool').value || 'സ്‌കൂളിന്റെ പേര്';
+
+            const zoom = parseFloat(document.getElementById('zoomScale').value);
+            const offsetX = parseFloat(document.getElementById('offsetX').value);
+            const offsetY = parseFloat(document.getElementById('offsetY').value);
+
+            // 1. Background Gradient
+            const bgGradient = ctx.createLinearGradient(0, 0, 1080, 1350);
+            bgGradient.addColorStop(0, theme.bgGrad1);
+            bgGradient.addColorStop(1, theme.bgGrad2);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 1080, 1350);
+
+            // 2. Decorative Patterns & Geometric Accents
+            drawDecorativePattern(ctx, theme);
+
+            // 3. Header Banner
+            ctx.fillStyle = '#0f172a';
+            ctx.shadowColor = 'rgba(0,0,0,0.5)';
+            ctx.shadowBlur = 15;
+            ctx.fillRect(80, 45, 920, 155);
+            ctx.shadowBlur = 0;
+
+            // Header Outer Border
+            ctx.strokeStyle = theme.accentGold;
+            ctx.lineWidth = 3;
+            ctx.strokeRect(85, 50, 910, 145);
+
+            // Top District / Sub-district Badge/Text Pill
+            ctx.fillStyle = theme.accentGold;
+            ctx.font = '800 24px "Noto Sans Malayalam", "Manrope", sans-serif';
+            ctx.textAlign = 'center';
+            const topLocHeading = `${locName} ${locType}`.toUpperCase();
+            ctx.fillText(topLocHeading, 540, 88);
+
+            // Main Header Title
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 36px "Manrope", sans-serif';
+            ctx.fillText('സ്‌കൂള്‍ കലോത്സവം', 540, 132);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '600 30px "Noto Sans Malayalam", sans-serif';
+            ctx.fillText('വിജയി', 540, 172);
+
+            // 4. Photo Frame Box
+            const photoX = 540;
+            const photoY = 490;
+            const photoRadius = 220;
+
+            // Draw Photo Circular Shadow & Frame
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(photoX, photoY, photoRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#0f172a';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+            ctx.shadowBlur = 30;
+            ctx.fill();
+            ctx.clip();
+
+            if (uploadedImage) {
+                const imgW = uploadedImage.width;
+                const imgH = uploadedImage.height;
+                const aspect = imgW / imgH;
+
+                let drawW = photoRadius * 2 * zoom;
+                let drawH = (photoRadius * 2 / aspect) * zoom;
+
+                if (drawH < photoRadius * 2 * zoom) {
+                    drawH = photoRadius * 2 * zoom;
+                    drawW = (photoRadius * 2 * aspect) * zoom;
+                }
+
+                const drawX = photoX - drawW / 2 + offsetX;
+                const drawY = photoY - drawH / 2 + offsetY;
+
+                ctx.drawImage(uploadedImage, drawX, drawY, drawW, drawH);
+            } else {
+                // Placeholder Avatar Graphic
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(photoX - photoRadius, photoY - photoRadius, photoRadius * 2, photoRadius * 2);
+                
+                ctx.fillStyle = '#64748b';
+                ctx.beginPath();
+                ctx.arc(photoX, photoY - 40, 70, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.beginPath();
+                ctx.arc(photoX, photoY + 140, 120, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '600 22px "Noto Sans Malayalam", sans-serif';
+                ctx.fillText('ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക', photoX, photoY + 10);
+            }
+            ctx.restore();
+
+            // Photo Frame Outer Rings (Golden Ribbon Effect)
+            ctx.beginPath();
+            ctx.arc(photoX, photoY, photoRadius + 6, 0, Math.PI * 2);
+            ctx.strokeStyle = theme.accentGold;
+            ctx.lineWidth = 8;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(photoX, photoY, photoRadius + 16, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 5. Rank / Award Badge
+            drawRankBadge(ctx, 540, 730, rank, theme);
+
+            // 6. Student Name Section
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 46px "Noto Sans Malayalam", sans-serif';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+            ctx.shadowBlur = 10;
+            ctx.fillText(name, 540, 820);
+            ctx.shadowBlur = 0;
+
+            // Category, Item, and School Container
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.strokeStyle = theme.border;
+            ctx.lineWidth = 2;
+            
+            // Rounded Rectangle for details
+            drawRoundedRect(ctx, 120, 860, 840, 220, 20, true, true);
+
+            // Category Badge
+            ctx.fillStyle = theme.accentGold;
+            ctx.font = '800 24px "Manrope", sans-serif';
+            ctx.fillText(category, 540, 908);
+
+            // Item Name
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 30px "Noto Sans Malayalam", sans-serif';
+            ctx.fillText(item, 540, 962);
+
+            // School Name (Displayed cleanly without district/sub-district in parentheses)
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '600 29px "Noto Sans Malayalam", sans-serif';
+            ctx.fillText(school, 540, 1028);
+
+            // 7. Footer Branding Section
+            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+            ctx.beginPath();
+            ctx.moveTo(120, 1140);
+            ctx.lineTo(960, 1140);
+            ctx.stroke();
+
+            // ALIF Emblem / Logo Heading
+            ctx.fillStyle = theme.accentGold;
+            ctx.font = '800 52px "Manrope", sans-serif';
+            ctx.fillText('അഭിനന്ദനങ്ങള്‍', 540, 1195);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '500 20px "Noto Sans Malayalam", sans-serif';
+            ctx.fillText('സ്‌കൂള്‍ കലോത്സവ വിജയിക്ക് ആശംസകള്‍!', 540, 1235);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '500 20px "Noto Sans Malayalam", sans-serif';
+            ctx.fillText('Created By KATF IT WING', 540, 1265);
+        }
+
+        // Helper: Draw Decorative Geometric Accents
+        function drawDecorativePattern(ctx, theme) {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.lineWidth = 1;
+
+            // Background Light Circles
+            for (let r = 100; r <= 800; r += 150) {
+                ctx.beginPath();
+                ctx.arc(540, 490, r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Top Corner Ornaments
+            ctx.fillStyle = theme.accentGold;
+            ctx.globalAlpha = 0.3;
+            
+            ctx.beginPath();
+            ctx.arc(0, 0, 250, 0, Math.PI * 0.5);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(1080, 0, 250, Math.PI * 0.5, Math.PI);
+            ctx.fill();
+
+            ctx.globalAlpha = 1.0;
+        }
+
+        // Helper: Draw Rank Badge Ribbon
+        function drawRankBadge(ctx, x, y, rankText, theme) {
+            ctx.save();
+            
+            // Badge Background Pill
+            const badgeW = 340;
+            const badgeH = 60;
+
+            const badgeGrad = ctx.createLinearGradient(x - badgeW/2, y, x + badgeW/2, y);
+            if (rankText.includes('FIRST') || rankText.includes('ഒന്നാം')) {
+                badgeGrad.addColorStop(0, '#f59e0b');
+                badgeGrad.addColorStop(1, '#b45309');
+            } else if (rankText.includes('SECOND') || rankText.includes('രണ്ടാം')) {
+                badgeGrad.addColorStop(0, '#94a3b8');
+                badgeGrad.addColorStop(1, '#475569');
+            } else {
+                badgeGrad.addColorStop(0, '#10b981');
+                badgeGrad.addColorStop(1, '#047857');
+            }
+
+            ctx.fillStyle = badgeGrad;
+            ctx.shadowColor = 'rgba(0,0,0,0.5)';
+            ctx.shadowBlur = 12;
+
+            drawRoundedRect(ctx, x - badgeW/2, y - badgeH/2, badgeW, badgeH, 30, true, false);
+
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            drawRoundedRect(ctx, x - badgeW/2 + 4, y - badgeH/2 + 4, badgeW - 8, badgeH - 8, 26, false, true);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 26px "Noto Sans Malayalam", "Manrope", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(rankText, x, y);
+
+            ctx.restore();
+        }
+
+        // Helper: Rounded Rectangle
+        function drawRoundedRect(ctx, x, y, width, height, radius, fill, stroke) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            if (fill) ctx.fill();
+            if (stroke) ctx.stroke();
+        }
+
+        // Download Poster Function
+        function downloadPoster() {
+            const canvas = document.getElementById('posterCanvas');
+            const name = document.getElementById('inputName').value || 'Winner';
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.download = `ALIF_WINNER_${name.replace(/\s+/g, '_')}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+        }
+
+        // Web Share Function
+        async function sharePoster() {
+            const canvas = document.getElementById('posterCanvas');
+            
+            canvas.toBlob(async (blob) => {
+                const file = new File([blob], 'winner_poster.png', { type: 'image/png' });
+                if (navigator.share && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            title: 'ALIF Winner Poster',
+                            text: 'അലിഫ് ടാലന്റ‌് ടെസ്റ്റ് വിജയിയുടെ പോസ്റ്റർ നോക്കൂ!',
+                            files: [file]
+                        });
+                    } catch (err) {
+                        console.log('Sharing failed or cancelled', err);
+                    }
+                } else {
+                    // Fallback to download
+                    downloadPoster();
+                }
+            }, 'image/png');
+        }
+
+        // Render on page load
+        window.onload = function() {
+            renderPoster();
+        };
+    </script>
+</body>
+</html>
